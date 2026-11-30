@@ -1,2 +1,112 @@
-import {Head,Link,usePage} from '@inertiajs/react';import {ReactNode} from 'react';
-export default function PublicLayout({children,title='Abuyog Scholar Finder'}:{children:ReactNode,title?:string}){const flash=(usePage<any>().props.flash||{});return <><Head title={title}/><div className="min-h-screen bg-mist-50 text-ink"><header className="nav"><div className="section-inner flex min-h-[76px] items-center justify-between gap-4"><Link href="/" className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-pine-800 text-xl font-black text-sun-400">A</span><span><b className="block font-display text-lg leading-tight text-pine-950">Abuyog Scholar Finder</b><small className="text-xs text-ink-3">Opportunities within reach</small></span></Link><nav className="flex max-w-[42vw] items-center gap-4 overflow-x-auto whitespace-nowrap text-xs font-semibold sm:max-w-none sm:text-sm md:gap-6"><Link href="/browse">Browse</Link><Link href="/tes">TES Updates</Link><Link href="/deadlines">Deadlines</Link><Link href="/about">About</Link></nav><div className="flex items-center gap-2"><Link href="/suggest" className="btn btn-lime btn-small">Suggest an opportunity</Link><Link href="/login" className="hidden text-sm font-bold text-pine-800 lg:inline">Admin</Link></div></div></header><main>{flash.success&&<div role="status" className="section-inner pt-4"><p className="rounded-xl bg-mist-100 px-4 py-3 text-sm font-semibold text-pine-900">{flash.success}</p></div>}{children}</main><footer className="mt-20 bg-pine-950 py-10 text-mist-100"><div className="section-inner grid gap-6 md:grid-cols-2"><div><b className="font-display text-xl">Abuyog Scholar Finder</b><p className="mt-2 max-w-lg text-sm text-mist-200">A free, student-built guide to scholarships, TES announcements, and other financial assistance for Abuyog students.</p></div><div className="flex flex-wrap gap-x-5 gap-y-2 text-sm"><Link href="/about">How it works</Link><Link href="/privacy">Privacy</Link><Link href="/disclaimer">Disclaimer</Link><Link href="/suggest">Suggest an opportunity</Link></div></div><div className="section-inner mt-7 border-t border-white/15 pt-5 text-xs leading-relaxed text-mist-300">This site only shares information. We are not affiliated with these programs and we do not process applications. Always confirm details on the official page.</div></footer></div></>}
+import { Head, Link, usePage } from '@inertiajs/react';
+import { ReactNode, useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+
+type PublicLayoutProps = {
+    children: ReactNode;
+    title?: string;
+};
+
+const navigation = [
+    { label: 'Browse', href: '/browse' },
+    { label: 'TES Updates', href: '/tes' },
+    { label: 'Deadlines', href: '/deadlines' },
+    { label: 'About', href: '/about' },
+];
+
+export default function PublicLayout({ children, title = 'Abuyog Scholar Finder' }: PublicLayoutProps) {
+    const flash = usePage<any>().props.flash || {};
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    useEffect(() => {
+        if (!menuOpen) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setMenuOpen(false);
+        };
+        window.addEventListener('keydown', closeOnEscape);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            window.removeEventListener('keydown', closeOnEscape);
+            document.body.style.overflow = '';
+        };
+    }, [menuOpen]);
+
+    return (
+        <>
+            <Head title={title}>
+                <meta name="theme-color" content="#0a3a29" />
+                <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+                <link rel="icon" type="image/webp" href="/images/abuyog-scholar-finder-icon.webp" />
+            </Head>
+            <div className="public-site">
+                <header className="site-header">
+                    <div className="site-header-inner">
+                        <Link href="/" className="site-brand" aria-label="Abuyog Scholar Finder home" onClick={() => setMenuOpen(false)}>
+                            <img className="site-brand-logo" src="/images/abuyog-scholar-finder-logo.webp" alt="Abuyog Scholar Finder — Find support for your next chapter" />
+                        </Link>
+
+                        <nav className="desktop-navigation" aria-label="Main navigation">
+                            {navigation.map((item) => (
+                                <Link key={item.href} href={item.href}>{item.label}</Link>
+                            ))}
+                        </nav>
+
+                        <div className="header-actions">
+                            <Link href="/suggest" className="btn btn-lime btn-small suggest-button">Suggest an opportunity</Link>
+                            <button
+                                type="button"
+                                className="mobile-menu-toggle"
+                                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                                aria-expanded={menuOpen}
+                                aria-controls="mobile-navigation"
+                                onClick={() => setMenuOpen((open) => !open)}
+                            >
+                                {menuOpen ? <X size={22} /> : <Menu size={22} />}
+                            </button>
+                        </div>
+                    </div>
+
+                    {menuOpen && (
+                        <>
+                            <button className="mobile-navigation-backdrop" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />
+                            <nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation">
+                                {navigation.map((item) => (
+                                    <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>
+                                ))}
+                                <Link className="mobile-nav-cta" href="/suggest" onClick={() => setMenuOpen(false)}>Suggest an opportunity</Link>
+                            </nav>
+                        </>
+                    )}
+                </header>
+
+                <main className="public-main">
+                    {flash.success && (
+                        <div className="section-inner flash-wrap">
+                            <p role="status" className="flash-message">{flash.success}</p>
+                        </div>
+                    )}
+                    {children}
+                </main>
+
+                <footer className="site-footer">
+                    <div className="section-inner">
+                        <div className="footer-main">
+                            <div className="footer-about">
+                                <div className="footer-brand-lockup"><span className="footer-brand-icon"><img src="/images/abuyog-scholar-finder-icon.webp" alt="" /></span><strong>Abuyog Scholar Finder™</strong></div>
+                                <p>A free, student-built guide to scholarships, TES announcements, and other financial assistance for Abuyog students.</p>
+                            </div>
+                            <nav className="footer-links" aria-label="Footer navigation">
+                                <Link href="/about">How it works</Link>
+                                <Link href="/privacy">Privacy</Link>
+                                <Link href="/disclaimer">Disclaimer</Link>
+                                <Link href="/suggest">Suggest an opportunity</Link>
+                            </nav>
+                        </div>
+                        <p className="footer-disclaimer">This site only shares information. We are not affiliated with these programs and we do not process applications. Always confirm details on the official page.</p>
+                        <div className="footer-legal"><span>© 2026 Abuyog Scholar Finder™. All rights reserved.</span><span>Student-led information directory · Abuyog, Leyte</span></div>
+                    </div>
+                </footer>
+            </div>
+        </>
+    );
+}

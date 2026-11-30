@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Authenticated users who open the admin login page go to the admin dashboard.
         $middleware->redirectUsersTo('/admin');
+        $middleware->redirectGuestsTo('/admin/login');
 
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,

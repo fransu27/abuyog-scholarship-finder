@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Abuyog Scholar Finder</title>
+<rect x="4" y="4" width="120" height="120" rx="30" fill="#0a3a29"/>
+<path d="M22 48 64 28l42 20-42 20L22 48Z" fill="#f2c14e"/>
+<path d="M39 57v18c14 12 36 12 50 0V57L64 69 39 57Z" fill="#fffaf0"/>
+<path d="M105 49v24" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/>
+<circle cx="105" cy="78" r="5" fill="#f2c14e"/>
+<path d="M27 91c12-8 24-8 37 0 13-8 25-8 37 0v13c-12-8-24-8-37 0-13-8-25-8-37 0V91Z" fill="#fffaf0"/>
+<path d="M64 91v13" stroke="#0a3a29" stroke-width="3" stroke-linecap="round"/>
+<path d="m90 25 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#a3e635"/>
+</svg>

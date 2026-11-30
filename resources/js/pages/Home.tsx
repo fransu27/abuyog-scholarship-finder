@@ -1,2 +1,142 @@
-import {Link} from '@inertiajs/react';import {Search,GraduationCap,Wallet,CalendarDays,ArrowRight,ShieldCheck} from 'lucide-react';import PublicLayout from '../Layouts/PublicLayout';import EntryCard from '../components/EntryCard';
-export default function Home({closing,latest,tes,counts}:any){return <PublicLayout title="Find student financial assistance"><section className="bg-pine-950 text-white"><div className="section-inner grid items-center gap-10 py-16 md:grid-cols-[1.2fr_.8fr] md:py-24"><div className="site-rise"><span className="rounded-full border border-white/20 px-4 py-2 text-xs font-bold uppercase tracking-widest text-sun-300">For students in Abuyog, Leyte</span><h1 className="mt-7 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">Find support for your <span className="text-sun-400">next chapter.</span></h1><p className="mt-6 max-w-xl text-lg leading-relaxed text-mist-200">Find scholarships, TES updates, and financial aid opportunities in one trusted, easy-to-search place.</p><form action="/browse" className="mt-8 flex max-w-xl rounded-2xl bg-white p-2"><Search className="m-3 shrink-0 text-ink-3"/><input name="q" placeholder="Search scholarships, grants, providers..." className="min-w-0 flex-1 text-sm text-ink outline-none"/><button className="btn btn-lime btn-small">Search</button></form><div className="mt-6 flex flex-wrap gap-5 text-xs text-mist-200"><span className="flex items-center gap-2"><ShieldCheck size={15}/> Free to use</span><span className="flex items-center gap-2"><GraduationCap size={15}/> Official-source links</span><span className="flex items-center gap-2"><CalendarDays size={15}/> Deadline tracking</span></div></div><div className="grid grid-cols-2 gap-3"><Link href="/browse?entry_type=scholarship" className="rounded-3xl bg-white p-6 text-pine-950"><GraduationCap size={30}/><b className="mt-5 block font-display text-xl">Scholarships</b><span className="mt-1 text-sm text-ink-3">{counts.scholarships} listed</span></Link><Link href="/tes" className="rounded-3xl bg-sun-400 p-6 text-pine-950"><Wallet size={30}/><b className="mt-5 block font-display text-xl">TES updates</b><span className="mt-1 text-sm">{counts.tes} listed</span></Link><Link href="/browse?entry_type=financial_aid" className="col-span-2 rounded-3xl border border-white/20 bg-white/10 p-6"><b className="font-display text-xl">Other financial assistance</b><span className="mt-1 block text-sm text-mist-200">Explore local, government, school, and private support</span></Link></div></div></section><section className="section-inner py-14"><div className="mb-7 flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-widest text-pine-700">Act before the deadline</p><h2 className="mt-2 font-display text-3xl font-bold">Closing soon</h2></div><Link href="/deadlines" className="text-sm font-bold text-pine-700">All deadlines →</Link></div>{closing.length?<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{closing.map((e:any)=><EntryCard key={e.id} entry={e}/>)}</div>:<p className="rounded-2xl bg-white p-8 text-sm text-ink-3">No verified opportunities are currently listed as closing soon.</p>}</section><section className="bg-white py-14"><div className="section-inner"><div className="mb-7 flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-widest text-pine-700">Recently verified and added</p><h2 className="mt-2 font-display text-3xl font-bold">Latest opportunities</h2></div><Link href="/browse" className="text-sm font-bold text-pine-700">Browse all →</Link></div><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{latest.map((e:any)=><EntryCard key={e.id} entry={e}/>)}</div></div></section><section className="section-inner py-14"><div className="mb-6 flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-widest text-pine-700">Tertiary Education Subsidy</p><h2 className="mt-2 font-display text-3xl font-bold">Latest TES posts</h2></div><Link href="/tes" className="text-sm font-bold text-pine-700">All TES updates →</Link></div>{tes.length?<div className="grid gap-5 md:grid-cols-3">{tes.map((e:any)=><EntryCard key={e.id} entry={e}/>)}</div>:<p className="rounded-2xl bg-white p-6 text-sm text-ink-3">No TES updates have been published yet.</p>}</section><section className="section-inner py-16"><h2 className="text-center font-display text-3xl font-bold">How it works</h2><div className="mt-8 grid gap-5 md:grid-cols-3">{[['01','Find an opportunity','Search and filter support that matches your education level and course.'],['02','Check the details','Review eligibility, requirements, dates, and the last verified date.'],['03','Continue with the provider','Open the official page and follow its application instructions.']].map(x=><div className="rounded-2xl border border-mist-200 bg-white p-6" key={x[0]}><span className="font-display text-3xl font-black text-sun-600">{x[0]}</span><h3 className="mt-4 font-display text-xl font-bold">{x[1]}</h3><p className="mt-2 text-sm leading-relaxed text-ink-2">{x[2]}</p></div>)}</div><p className="mt-8 rounded-2xl bg-mist-100 p-5 text-center text-sm text-ink-2">Abuyog Scholar Finder only shares information. We do not process applications, collect fees, or guarantee approval.</p></section></PublicLayout>}
+import { Link } from '@inertiajs/react';
+import {
+    Search, GraduationCap, Wallet, CalendarDays, ArrowRight, ShieldCheck,
+    BookOpen,
+} from 'lucide-react';
+import PublicLayout from '../Layouts/PublicLayout';
+import EntryCard from '../components/EntryCard';
+
+export default function Home({ closing = [], latest = [], tes = [], counts = {} }: any) {
+    const scholarshipCount = counts?.scholarships ?? 0;
+    const tesCount = counts?.tes ?? 0;
+
+    return (
+        <PublicLayout title="Find student financial assistance">
+            <section className="home-hero">
+                <div className="section-inner home-hero-inner">
+                    <div className="home-hero-copy">
+                        <span className="home-hero-kicker">For students in Abuyog, Leyte</span>
+                        <h1 className="home-hero-title">
+                            <span>Find support for your</span>
+                            <span className="home-hero-highlight">next chapter.</span>
+                        </h1>
+                        <p className="home-hero-description">
+                            Find scholarships, TES updates, and financial aid opportunities in one trusted, easy-to-search place.
+                        </p>
+                        <form action="/browse" method="get" className="home-search">
+                            <Search size={21} aria-hidden="true" />
+                            <input name="q" type="search" placeholder="Search scholarships, grants, providers..." aria-label="Search scholarships, grants, and providers" />
+                            <button type="submit">Search <ArrowRight size={16} /></button>
+                        </form>
+                        <div className="home-trust-points">
+                            <span><ShieldCheck size={16} /> Free to use</span>
+                            <span><GraduationCap size={16} /> Official-source links</span>
+                            <span><CalendarDays size={16} /> Deadline tracking</span>
+                        </div>
+                    </div>
+
+                    <div className="home-hero-side" aria-label="Explore opportunity categories">
+                        <Link href="/browse?entry_type=scholarship" className="home-category-card home-category-light">
+                            <GraduationCap size={28} />
+                            <strong>Scholarships</strong>
+                            <span>{scholarshipCount} listed</span>
+                            <ArrowRight className="home-category-arrow" size={18} />
+                        </Link>
+                        <Link href="/tes" className="home-category-card home-category-gold">
+                            <Wallet size={28} />
+                            <strong>TES updates</strong>
+                            <span>{tesCount} listed</span>
+                            <ArrowRight className="home-category-arrow" size={18} />
+                        </Link>
+                        <Link href="/browse?entry_type=financial_aid" className="home-category-card home-category-wide">
+                            <span className="home-category-wide-icon"><BookOpen size={23} /></span>
+                            <span className="home-category-wide-copy">
+                                <strong>Other financial assistance</strong>
+                                <small>Explore local, government, school, and private support</small>
+                            </span>
+                            <ArrowRight className="home-category-arrow" size={18} />
+                        </Link>
+                    </div>
+                </div>
+                <div className="home-hero-bottom-rule" />
+            </section>
+
+            <section className="section-inner home-content-section">
+                <div className="home-section-heading">
+                    <div>
+                        <p className="home-eyebrow">Act before the deadline</p>
+                        <h2>Closing soon</h2>
+                    </div>
+                    <Link href="/deadlines">All deadlines <ArrowRight size={16} /></Link>
+                </div>
+                {closing.length ? (
+                    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                        {closing.map((entry: any) => <EntryCard key={entry.id} entry={entry} />)}
+                    </div>
+                ) : (
+                    <p className="home-empty-state">No verified opportunities are currently listed as closing soon.</p>
+                )}
+            </section>
+
+            <section className="home-latest-section">
+                <div className="section-inner home-content-section">
+                    <div className="home-section-heading">
+                        <div>
+                            <p className="home-eyebrow">Recently verified and added</p>
+                            <h2>Latest opportunities</h2>
+                        </div>
+                        <Link href="/browse">Browse all <ArrowRight size={16} /></Link>
+                    </div>
+                    {latest.length ? (
+                        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                            {latest.map((entry: any) => <EntryCard key={entry.id} entry={entry} />)}
+                        </div>
+                    ) : (
+                        <p className="home-empty-state">No opportunities have been published yet. Check back for verified updates.</p>
+                    )}
+                </div>
+            </section>
+
+            <section className="section-inner home-content-section">
+                <div className="home-section-heading">
+                    <div>
+                        <p className="home-eyebrow">Tertiary Education Subsidy</p>
+                        <h2>Latest TES posts</h2>
+                    </div>
+                    <Link href="/tes">All TES updates <ArrowRight size={16} /></Link>
+                </div>
+                {tes.length ? (
+                    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                        {tes.map((entry: any) => <EntryCard key={entry.id} entry={entry} />)}
+                    </div>
+                ) : (
+                    <p className="home-empty-state">No TES updates have been published yet.</p>
+                )}
+            </section>
+
+            <section className="home-how-section">
+                <div className="section-inner">
+                    <div className="home-how-heading">
+                        <p className="home-eyebrow">A simple place to start</p>
+                        <h2>How it works</h2>
+                        <p>Go from discovering support to checking the provider's official instructions.</p>
+                    </div>
+                    <div className="home-steps-grid">
+                        {[
+                            ['01', 'Find an opportunity', 'Search and filter support that matches your education level and course.'],
+                            ['02', 'Check the details', 'Review eligibility, requirements, dates, and the last verified date.'],
+                            ['03', 'Continue with the provider', 'Open the official page and follow its application instructions.'],
+                        ].map(([number, heading, description]) => (
+                            <article className="home-step-card" key={number}>
+                                <span>{number}</span>
+                                <h3>{heading}</h3>
+                                <p>{description}</p>
+                            </article>
+                        ))}
+                    </div>
+                    <p className="home-disclaimer">Abuyog Scholar Finder only shares information. We do not process applications, collect fees, or guarantee approval.</p>
+                </div>
+            </section>
+        </PublicLayout>
+    );
+}

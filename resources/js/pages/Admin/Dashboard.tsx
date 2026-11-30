@@ -1,1 +1,59 @@
-import {Link} from '@inertiajs/react';import AdminLayout from '../../Layouts/AdminLayout';export default function Dashboard({stats,checking}:any){return <AdminLayout title="Dashboard"><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{[['Published entries',stats.published],['Archived entries',stats.archived],['Pending suggestions',stats.suggestions],['Open link reports',stats.reports],['Total views',stats.views],['Outbound clicks',stats.clicks]].map(x=><div className="rounded-2xl border border-mist-200 bg-white p-5" key={x[0]}><p className="text-sm text-ink-3">{x[0]}</p><p className="mt-2 font-display text-3xl font-extrabold">{x[1]}</p></div>)}</div><section className="mt-8 rounded-2xl border border-mist-200 bg-white p-6"><div className="flex items-center justify-between"><h2 className="font-display text-xl font-bold">Needs checking</h2><Link href="/admin/entries" className="text-sm font-bold text-pine-700">All entries →</Link></div>{checking.length?checking.map((e:any)=><Link key={e.id} href={`/admin/entries/${e.id}/edit`} className="flex justify-between gap-3 border-b border-mist-100 py-4 text-sm"><span className="font-semibold">{e.title}</span><span className="text-amber-700">Review entry →</span></Link>):<p className="mt-4 text-sm text-ink-3">Nothing currently needs checking.</p>}</section></AdminLayout>}
+import { Link } from '@inertiajs/react';
+import AdminLayout from '../../Layouts/AdminLayout';
+
+type DashboardProps = {
+    stats: {
+        published: number;
+        archived: number;
+        suggestions: number;
+        reports: number;
+        views: number;
+        clicks: number;
+    };
+    checking: Array<{ id: number; title: string }>;
+};
+
+const statLabels: Array<[string, keyof DashboardProps['stats']]> = [
+    ['Published entries', 'published'],
+    ['Archived entries', 'archived'],
+    ['Pending suggestions', 'suggestions'],
+    ['Open link reports', 'reports'],
+    ['Total views', 'views'],
+    ['Outbound clicks', 'clicks'],
+];
+
+export default function Dashboard({ stats, checking }: DashboardProps) {
+    return (
+        <AdminLayout title="Dashboard">
+            <div className="admin-stats-grid">
+                {statLabels.map(([label, key]) => (
+                    <article className="admin-stat-card" key={key}>
+                        <p>{label}</p>
+                        <strong>{stats[key]}</strong>
+                    </article>
+                ))}
+            </div>
+
+            <section className="admin-checking-card">
+                <div className="admin-checking-heading">
+                    <h2>Needs checking</h2>
+                    <Link href="/admin/entries">All entries <span aria-hidden="true">→</span></Link>
+                </div>
+                {checking.length > 0 ? (
+                    <ul>
+                        {checking.map((entry) => (
+                            <li key={entry.id}>
+                                <Link href={`/admin/entries/${entry.id}/edit`}>
+                                    <span>{entry.title}</span>
+                                    <span className="admin-review-link">Review entry <span aria-hidden="true">→</span></span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="admin-checking-empty">Nothing currently needs checking.</p>
+                )}
+            </section>
+        </AdminLayout>
+    );
+}

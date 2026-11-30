@@ -1,2 +1,71 @@
-import {Link,usePage,router} from '@inertiajs/react';import {ReactNode} from 'react';
-export default function AdminLayout({children,title}:{children:ReactNode,title:string}){const p=usePage<any>();return <div className="min-h-screen bg-mist-50 text-ink lg:flex"><aside className="bg-pine-950 p-5 text-white lg:fixed lg:inset-y-0 lg:w-64"><Link href="/admin" className="font-display text-xl font-bold">Scholar Finder <span className="text-sun-400">Admin</span></Link><nav className="mt-8 grid grid-cols-2 gap-2 text-sm lg:grid-cols-1">{[['Dashboard','/admin'],['Entries','/admin/entries'],['Suggestions','/admin/suggestions'],['Link reports','/admin/reports'],['Lookup lists','/admin/lookups'],['Settings','/admin/settings']].map(([n,u])=><Link key={u} href={u} className={'rounded-xl px-3 py-2.5 '+(p.url===u?'bg-white/15 text-sun-300':'text-white/80 hover:bg-white/10')}>{n}</Link>)}</nav><button onClick={()=>router.post('/logout')} className="mt-8 rounded-xl border border-white/25 px-4 py-2 text-sm">Log out</button></aside><div className="min-w-0 flex-1 lg:ml-64"><header className="flex items-center justify-between border-b border-mist-200 bg-white px-6 py-5"><div><p className="text-xs font-bold uppercase tracking-wider text-ink-3">Administration</p><h1 className="font-display text-2xl font-bold">{title}</h1></div><span className="rounded-full bg-mist-100 px-3 py-2 text-xs font-semibold">{p.props.auth?.user?.name??'Admin'}</span></header><main className="p-5 md:p-8">{p.props.flash?.success&&<p role="status" className="mb-5 rounded-xl bg-mist-100 px-4 py-3 text-sm font-semibold text-pine-900">{p.props.flash.success}</p>}{children}</main></div></div>}
+import { Link, usePage, router } from '@inertiajs/react';
+import { ReactNode, useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+
+const adminLinks = [
+    ['Dashboard', '/admin'],
+    ['Entries', '/admin/entries'],
+    ['Suggestions', '/admin/suggestions'],
+    ['Link reports', '/admin/reports'],
+    ['Lookup lists', '/admin/lookups'],
+    ['Settings', '/admin/settings'],
+];
+
+export default function AdminLayout({ children, title }: { children: ReactNode; title: string }) {
+    const page = usePage<any>();
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    useEffect(() => {
+        if (!menuOpen) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setMenuOpen(false);
+        };
+        window.addEventListener('keydown', closeOnEscape);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            window.removeEventListener('keydown', closeOnEscape);
+            document.body.style.overflow = '';
+        };
+    }, [menuOpen]);
+
+    return (
+        <div className="admin-shell">
+            <aside className={`admin-sidebar ${menuOpen ? 'is-open' : ''}`} aria-label="Administration sidebar">
+                <Link href="/admin" className="admin-brand" onClick={() => setMenuOpen(false)}>
+                    <img src="/images/abuyog-scholar-finder-icon.webp" alt="" />
+                    <span><strong>Abuyog Scholar Finder</strong><small>Administration</small></span>
+                </Link>
+                <nav className="admin-navigation" aria-label="Admin navigation">
+                    {adminLinks.map(([label, href]) => (
+                        <Link
+                            key={href}
+                            href={href}
+                            onClick={() => setMenuOpen(false)}
+                            className={page.url === href || (href !== '/admin' && page.url.startsWith(`${href}/`)) ? 'is-active' : ''}
+                        >{label}</Link>
+                    ))}
+                </nav>
+                <button onClick={() => router.post('/logout')} className="admin-logout">Log out</button>
+            </aside>
+
+            {menuOpen && <button className="admin-backdrop" aria-label="Close admin menu" onClick={() => setMenuOpen(false)} />}
+
+            <div className="admin-content">
+                <header className="admin-topbar">
+                    <button className="admin-menu-toggle" type="button" aria-label={menuOpen ? 'Close admin menu' : 'Open admin menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+                        {menuOpen ? <X size={21} /> : <Menu size={21} />}
+                    </button>
+                    <div className="admin-heading">
+                        <p>Administration</p>
+                        <h1>{title}</h1>
+                    </div>
+                    <span className="admin-user">{page.props.auth?.user?.name ?? 'Admin'}</span>
+                </header>
+                <main className="admin-main">
+                    {page.props.flash?.success && <p role="status" className="flash-message admin-flash">{page.props.flash.success}</p>}
+                    {children}
+                </main>
+            </div>
+        </div>
+    );
+}
