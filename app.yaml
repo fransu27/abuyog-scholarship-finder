@@ -8,18 +8,6 @@ package: .
 env:
   PHPIX_PHP_THREADS: '4'
 
-jobs:
-  - name: migrate-database
-    trigger: post-deployment
-    timeout: 5m
-    action:
-      execute:
-        command: php
-        cli_args:
-          - artisan
-          - migrate
-          - --force
-
 enableDatabase: true
 enable_email: true
 
@@ -28,7 +16,6 @@ annotations:
     commands:
       build: composer install --no-dev --optimize-autoloader --no-interaction && npm run build
       start: php -S 0.0.0.0:$PORT -t public
-      after_deploy: "true"
     composer_build_script: post-update-cmd
     composer_enable: true
     name: out
