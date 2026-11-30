@@ -1,19 +1,33 @@
+
 kind: wasmer.io/App.v0
 name: abuyogscholars
-owner: fransu27
 app_id: da_RvJI4t0UxdB8
-enableDatabase: true
-enable_email: true
+owner: fransu27
+package: .
 
 env:
   PHPIX_PHP_THREADS: '4'
+
+jobs:
+  - name: after_deploy
+    trigger: post-deployment
+    timeout: 5m
+    action:
+      execute:
+        command: php
+        cli_args:
+          - artisan
+          - migrate
+          - --force
+
+enableDatabase: true
+enable_email: true
 
 annotations:
   anybuild.run/config:
     commands:
       build: composer install --no-dev --optimize-autoloader --no-interaction && npm run build
       start: php -S 0.0.0.0:$PORT -t public
-      after_deploy: php artisan migrate --force
     composer_build_script: post-update-cmd
     composer_enable: true
     name: out
@@ -30,14 +44,3 @@ annotations:
   anybuild.run/provider: laravel
   anybuild.run/version: 0.34.0
   wasmer.io/version: 7.5.0
-
-jobs:
-  - name: after_deploy
-    trigger: post-deployment
-    action:
-      execute:
-        command: php
-        cli_args:
-          - artisan
-          - migrate
-          - --force
