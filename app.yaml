@@ -36,4 +36,8 @@ jobs:
     trigger: post-deployment
     action:
       execute:
-        command: after_deploy
+        command: php
+        cli_args:
+          - artisan
+          - migrate
+          - --force
