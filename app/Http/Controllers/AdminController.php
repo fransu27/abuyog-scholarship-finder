@@ -1,6 +1,6 @@
 <?php
 namespace App\Http\Controllers;
-use App\Models\Entry; use Illuminate\Http\Request; use Illuminate\Support\Str; use Illuminate\Support\Facades\DB; use Illuminate\Support\Facades\Storage; use Illuminate\Validation\Rule; use Inertia\Inertia;
+use App\Models\Entry; use App\Models\EntryImage; use Illuminate\Http\Request; use Illuminate\Support\Str; use Illuminate\Support\Facades\DB; use Illuminate\Support\Facades\Storage; use Illuminate\Validation\Rule; use Inertia\Inertia;
 class AdminController extends Controller {
  public function dashboard(){return Inertia::render('Admin/Dashboard',['stats'=>['published'=>Entry::where('is_published',true)->where('is_archived',false)->count(),'archived'=>Entry::where('is_archived',true)->count(),'suggestions'=>DB::table('suggestions')->where('status','pending')->count(),'reports'=>DB::table('link_reports')->where('resolved',false)->count(),'views'=>Entry::sum('view_count'),'clicks'=>Entry::sum('click_count')],'checking'=>Entry::where('is_published',true)->where(fn($q)=>$q->whereNull('last_verified_at')->orWhere('last_verified_at','<',now()->subDays(30))->orWhere(fn($d)=>$d->whereNotNull('deadline_date')->whereDate('deadline_date','<',today())))->latest()->take(8)->get()]);}
  public function entries(Request $r){$q=Entry::query()->when($r->q,fn($x)=>$x->where('title','like','%'.$r->q.'%'))->when($r->archived==='1',fn($x)=>$x->where('is_archived',true),fn($x)=>$x->where('is_archived',false));return Inertia::render('Admin/Entries/Index',['entries'=>$q->latest()->paginate(12)->withQueryString(),'filters'=>$r->only('q','archived')]);}
@@ -30,11 +30,17 @@ class AdminController extends Controller {
   $v['slug']=Str::slug($v['title']).'-'.Str::lower(Str::random(5));if($entry)$v['slug']=$entry->slug;return $v;
  }
  private function saveSourceImages(Request $r,?Entry $entry=null):array{
+  EntryImage::ensureTable();
   $old=$entry?($entry->source_images??[]):[];
   $requested=$r->input('existing_source_images',[]);
   $keep=array_values(array_intersect($old,is_array($requested)?$requested:[]));
-  foreach(array_diff($old,$keep) as $removed)Storage::disk('public')->delete($removed);
-  foreach($r->file('source_images',[]) as $image){$keep[]= $image->store('entries/sources','public');}
+  foreach(array_diff($old,$keep) as $removed){Storage::disk('public')->delete($removed);EntryImage::where('path',$removed)->delete();}
+  // Store in the database (not on disk) so images survive Wasmer redeploys/restarts.
+  foreach($r->file('source_images',[]) as $image){
+   $path='entries/sources/'.Str::lower(Str::random(40)).'.'.($image->guessExtension()?:'jpg');
+   EntryImage::create(['path'=>$path,'mime'=>$image->getMimeType()?:'image/jpeg','data'=>base64_encode(file_get_contents($image->getRealPath()))]);
+   $keep[]=$path;
+  }
   return array_values(array_unique($keep));
  }
  public function store(Request $r){$data=$this->data($r);$data['source_images']=$this->saveSourceImages($r);$e=Entry::create($data);return redirect()->route('admin.entries.edit',$e)->with('success','Entry saved as draft.');}

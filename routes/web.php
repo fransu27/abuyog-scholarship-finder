@@ -12,11 +12,17 @@ Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(func
  Route::get('/suggestions',[AdminController::class,'suggestions'])->name('suggestions');Route::post('/suggestions/{id}',[AdminController::class,'suggestion'])->name('suggestions.action');Route::get('/reports',[AdminController::class,'reports'])->name('reports');Route::post('/reports/{id}/resolve',[AdminController::class,'resolveReport'])->name('reports.resolve');Route::get('/settings',[AdminController::class,'settings'])->name('settings');Route::put('/settings',[AdminController::class,'saveSettings'])->name('settings.save');Route::get('/lookups',[AdminController::class,'lookups'])->name('lookups');Route::put('/lookups',[AdminController::class,'saveLookups'])->name('lookups.save');
 });
 
-// Serve uploaded source images without relying on the `public/storage` symlink
-// (hosts such as Wasmer do not run `php artisan storage:link`). Read-only, entries/ only.
+// Serve uploaded source images. Hosts such as Wasmer have an ephemeral filesystem and do not
+// run `php artisan storage:link`, so images are stored in the `entry_images` table; the disk
+// is only a fallback for older files. Read-only, entries/ only.
 Route::get('/storage/{path}', function (string $path) {
     abort_unless(str_starts_with($path, 'entries/') && !str_contains($path, '..'), 404);
+    $headers = ['Cache-Control' => 'public, max-age=86400'];
+    try { $image = \App\Models\EntryImage::where('path', $path)->first(); } catch (\Throwable $e) { $image = null; }
+    if ($image) {
+        return response(base64_decode($image->data), 200, $headers + ['Content-Type' => $image->mime]);
+    }
     $disk = \Illuminate\Support\Facades\Storage::disk('public');
     abort_unless($disk->exists($path), 404);
-    return $disk->response($path, null, ['Cache-Control' => 'public, max-age=86400']);
+    return $disk->response($path, null, $headers);
 })->where('path', '.*')->name('storage.public');
