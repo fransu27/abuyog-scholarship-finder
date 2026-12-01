@@ -1,6 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { ReactNode, useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 
 type PublicLayoutProps = {
     children: ReactNode;
@@ -15,7 +15,10 @@ const navigation = [
 ];
 
 export default function PublicLayout({ children, title = 'Abuyog Scholar Finder' }: PublicLayoutProps) {
-    const flash = usePage<any>().props.flash || {};
+    const page = usePage<any>();
+    const flash = page.props.flash || {};
+    const currentPath = String(page.url || '/').split('?')[0];
+    const isActive = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
     const [menuOpen, setMenuOpen] = useState(false);
 
     useEffect(() => {
@@ -42,17 +45,17 @@ export default function PublicLayout({ children, title = 'Abuyog Scholar Finder'
                 <header className="site-header">
                     <div className="site-header-inner">
                         <Link href="/" className="site-brand" aria-label="Abuyog Scholar Finder home" onClick={() => setMenuOpen(false)}>
-                            <img className="site-brand-logo" src="/images/abuyog-scholar-finder-logo.webp" alt="Abuyog Scholar Finder — Find support for your next chapter" />
+                            <img className="site-brand-logo" src="/images/abuyog-scholar-finder-logo-header.webp" alt="Abuyog Scholar Finder" width="1400" height="377" />
                         </Link>
 
                         <nav className="desktop-navigation" aria-label="Main navigation">
                             {navigation.map((item) => (
-                                <Link key={item.href} href={item.href}>{item.label}</Link>
+                                <Link key={item.href} href={item.href} className={isActive(item.href) ? 'is-active' : undefined} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</Link>
                             ))}
                         </nav>
 
                         <div className="header-actions">
-                            <Link href="/suggest" className="btn btn-lime btn-small suggest-button">Suggest an opportunity</Link>
+                            <Link href="/suggest" className="btn btn-lime btn-small suggest-button">Suggest an opportunity <ArrowRight size={15} aria-hidden="true" /></Link>
                             <button
                                 type="button"
                                 className="mobile-menu-toggle"
@@ -71,9 +74,9 @@ export default function PublicLayout({ children, title = 'Abuyog Scholar Finder'
                             <button className="mobile-navigation-backdrop" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />
                             <nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation">
                                 {navigation.map((item) => (
-                                    <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>
+                                    <Link key={item.href} href={item.href} className={isActive(item.href) ? 'is-active' : undefined} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{item.label}</Link>
                                 ))}
-                                <Link className="mobile-nav-cta" href="/suggest" onClick={() => setMenuOpen(false)}>Suggest an opportunity</Link>
+                                <Link className="mobile-nav-cta" href="/suggest" onClick={() => setMenuOpen(false)}>Suggest an opportunity <ArrowRight size={16} aria-hidden="true" /></Link>
                             </nav>
                         </>
                     )}
