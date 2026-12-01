@@ -11,3 +11,12 @@ Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(func
  Route::get('/',[AdminController::class,'dashboard'])->name('dashboard');Route::get('/entries',[AdminController::class,'entries'])->name('entries.index');Route::get('/entries/create',[AdminController::class,'create'])->name('entries.create');Route::post('/entries',[AdminController::class,'store'])->name('entries.store');Route::get('/entries/{entry}/edit',[AdminController::class,'edit'])->name('entries.edit');Route::put('/entries/{entry}',[AdminController::class,'update'])->name('entries.update');Route::post('/entries/{entry}/verify',[AdminController::class,'verify'])->name('entries.verify');Route::post('/entries/{entry}/publish',[AdminController::class,'publish'])->name('entries.publish');Route::post('/entries/{entry}/unpublish',[AdminController::class,'unpublish'])->name('entries.unpublish');Route::post('/entries/{entry}/archive',[AdminController::class,'archive'])->name('entries.archive');Route::post('/entries/{entry}/restore',[AdminController::class,'restore'])->name('entries.restore');
  Route::get('/suggestions',[AdminController::class,'suggestions'])->name('suggestions');Route::post('/suggestions/{id}',[AdminController::class,'suggestion'])->name('suggestions.action');Route::get('/reports',[AdminController::class,'reports'])->name('reports');Route::post('/reports/{id}/resolve',[AdminController::class,'resolveReport'])->name('reports.resolve');Route::get('/settings',[AdminController::class,'settings'])->name('settings');Route::put('/settings',[AdminController::class,'saveSettings'])->name('settings.save');Route::get('/lookups',[AdminController::class,'lookups'])->name('lookups');Route::put('/lookups',[AdminController::class,'saveLookups'])->name('lookups.save');
 });
+
+// Serve uploaded source images without relying on the `public/storage` symlink
+// (hosts such as Wasmer do not run `php artisan storage:link`). Read-only, entries/ only.
+Route::get('/storage/{path}', function (string $path) {
+    abort_unless(str_starts_with($path, 'entries/') && !str_contains($path, '..'), 404);
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    abort_unless($disk->exists($path), 404);
+    return $disk->response($path, null, ['Cache-Control' => 'public, max-age=86400']);
+})->where('path', '.*')->name('storage.public');
