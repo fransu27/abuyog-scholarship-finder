@@ -26,3 +26,20 @@ Route::get('/storage/{path}', function (string $path) {
     abort_unless($disk->exists($path), 404);
     return $disk->response($path, null, $headers);
 })->where('path', '.*')->name('storage.public');
+
+// Extensionless image URL (/source-image/{key}) - works even where the web server answers
+// 404 on its own for URLs that look like missing static files (PHP built-in server on Wasmer).
+Route::get('/source-image/{key}', function (string $key) {
+    $headers = ['Cache-Control' => 'public, max-age=86400'];
+    try { $image = \App\Models\EntryImage::where('path', 'like', 'entries/sources/'.$key.'.%')->first(); } catch (\Throwable $e) { $image = null; }
+    if ($image) {
+        return response(base64_decode($image->data), 200, $headers + ['Content-Type' => $image->mime]);
+    }
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+        if ($disk->exists("entries/sources/{$key}.{$ext}")) {
+            return $disk->response("entries/sources/{$key}.{$ext}", null, $headers);
+        }
+    }
+    abort(404);
+})->where('key', '[A-Za-z0-9_-]+')->name('source-image');

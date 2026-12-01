@@ -1,4 +1,5 @@
 import { useForm, Link } from '@inertiajs/react';
+import { imageUrl } from '../../../utils/imageUrl';
 import { FormEvent, useEffect, useMemo } from 'react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 
@@ -74,7 +75,7 @@ export default function Form({ entry, lookups }: any) {
 
             <section className="grid gap-3 rounded-2xl border border-mist-200 bg-white p-4 sm:p-5">
                 <div><h2 className="text-lg font-extrabold">Source images / screenshots</h2><p className="mt-1 text-sm text-ink-3">Attach supporting images, announcement screenshots, or source documents as images. JPG, PNG, and WebP; up to 5 MB each.</p></div>
-                {form.data.existing_source_images.length > 0 && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{form.data.existing_source_images.map((path: string) => <div key={path} className="relative min-w-0 rounded-xl border border-mist-200 p-2"><a href={`/storage/${path}`} target="_blank" rel="noopener noreferrer"><img src={`/storage/${path}`} alt="Saved source attachment" className="h-28 w-full rounded-lg object-cover" /></a><button type="button" onClick={() => form.setData('existing_source_images', form.data.existing_source_images.filter((item: string) => item !== path))} className="mt-2 text-xs font-bold text-red-700">Remove image</button></div>)}</div>}
+                {form.data.existing_source_images.length > 0 && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{form.data.existing_source_images.map((path: string) => <div key={path} className="relative min-w-0 rounded-xl border border-mist-200 p-2"><a href={`${imageUrl(path)}`} target="_blank" rel="noopener noreferrer"><img src={`${imageUrl(path)}`} alt="Saved source attachment" className="h-28 w-full rounded-lg object-cover" /></a><button type="button" onClick={() => form.setData('existing_source_images', form.data.existing_source_images.filter((item: string) => item !== path))} className="mt-2 text-xs font-bold text-red-700">Remove image</button></div>)}</div>}
                 <label className="grid gap-1 text-sm font-semibold">Upload source images<input type="file" accept="image/jpeg,image/png,image/webp" multiple className="field h-auto py-2" onChange={(event) => { const selected = Array.from(event.target.files || []); form.setData('source_images', [...form.data.source_images, ...selected].slice(0, 6 - form.data.existing_source_images.length)); event.target.value = ''; }} /></label>
                 {form.data.source_images.length > 0 && <PendingPreviews files={form.data.source_images} onRemove={(index) => form.setData('source_images', form.data.source_images.filter((_: File, i: number) => i !== index))} />}
                 <p className="text-xs text-ink-3">{form.data.existing_source_images.length + form.data.source_images.length} / 6 images selected.</p>
