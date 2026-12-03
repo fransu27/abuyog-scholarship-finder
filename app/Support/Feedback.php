@@ -15,8 +15,8 @@ use Illuminate\Support\Facades\DB;
  */
 class Feedback
 {
-    // >>> TEMPORARY LINK - replace with your Google Form link <<<
-    public const DEFAULT_URL = 'https://docs.google.com/forms/';
+    // >>> Student feedback Google Form (change here if the form link ever changes) <<<
+    public const DEFAULT_URL = 'https://forms.gle/KvRfcmfbGsFMAkuJ9';
 
     public static function url(): string
     {
