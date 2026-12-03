@@ -1,6 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { ReactNode, useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, Menu, X } from 'lucide-react';
+import FeedbackBand from '../components/FeedbackBand';
 
 type PublicLayoutProps = {
     children: ReactNode;
@@ -17,6 +18,7 @@ const navigation = [
 export default function PublicLayout({ children, title = 'Abuyog Scholarship Finder' }: PublicLayoutProps) {
     const page = usePage<any>();
     const flash = page.props.flash || {};
+    const feedbackUrl: string = page.props.feedbackUrl || '#';
     const currentPath = String(page.url || '/').split('?')[0];
     const isActive = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
     const [menuOpen, setMenuOpen] = useState(false);
@@ -77,6 +79,7 @@ export default function PublicLayout({ children, title = 'Abuyog Scholarship Fin
                                     <Link key={item.href} href={item.href} className={isActive(item.href) ? 'is-active' : undefined} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{item.label}</Link>
                                 ))}
                                 <Link className="mobile-nav-cta" href="/suggest" onClick={() => setMenuOpen(false)}>Suggest an opportunity <ArrowRight size={16} aria-hidden="true" /></Link>
+                                <a className="mobile-feedback-link" href={feedbackUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Share feedback <ExternalLink size={15} aria-hidden="true" /></a>
                             </nav>
                         </>
                     )}
@@ -91,6 +94,8 @@ export default function PublicLayout({ children, title = 'Abuyog Scholarship Fin
                     {children}
                 </main>
 
+                {currentPath !== '/about' && <FeedbackBand url={feedbackUrl} />}
+
                 <footer className="site-footer">
                     <div className="section-inner">
                         <div className="footer-main">
@@ -103,6 +108,7 @@ export default function PublicLayout({ children, title = 'Abuyog Scholarship Fin
                                 <Link href="/privacy">Privacy</Link>
                                 <Link href="/disclaimer">Disclaimer</Link>
                                 <Link href="/suggest">Suggest an opportunity</Link>
+                                <a href={feedbackUrl} target="_blank" rel="noopener noreferrer">Share feedback</a>
                             </nav>
                         </div>
                         <p className="footer-disclaimer">This site only shares information. We are not affiliated with these programs and we do not process applications. Always confirm details on the official page.</p>
