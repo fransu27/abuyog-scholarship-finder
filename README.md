@@ -1,4 +1,4 @@
-# Abuyog Scholar Finder
+# Abuyog Scholarship Finder
 
 A free, public, link-only directory for scholarships, Tertiary Education Subsidy (TES) grantee announcements, and other financial assistance relevant to students in Abuyog, Leyte. Adapted from the ACC Marketplace Laravel + Inertia + React template.
 
