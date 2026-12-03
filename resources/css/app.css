@@ -1850,14 +1850,14 @@ html { scroll-behavior: smooth; }
   .st-run { transform: none; }
 }
 
-/* Scholar Finder form controls: native to the ACC Marketplace token system. */
+/* Scholarship Finder form controls: native to the ACC Marketplace token system. */
 .field { width:100%; min-height:44px; border:1px solid var(--color-mist-300); border-radius:12px; background:#fff; padding:10px 13px; color:var(--color-ink); font:inherit; font-size:14px; }
 .field:focus { outline:3px solid rgba(31,133,89,.18); border-color:var(--color-pine-600); }
 .field::placeholder { color:var(--color-ink-3); }
 
 
 /* --------------------------------------------------------------------------
-   Scholar Finder layout system
+   Scholarship Finder layout system
    The public pages share one responsive container and a true flex-column
    page frame, so the footer sits at the bottom without arbitrary top margins.
    -------------------------------------------------------------------------- */
@@ -2424,11 +2424,11 @@ img, svg, video, canvas { max-width: 100%; }
 }
 
 /* --------------------------------------------------------------------------
-   Abuyog Scholar Finder — 2026 brand and responsive page system
+   Abuyog Scholarship Finder — 2026 brand and responsive page system
    -------------------------------------------------------------------------- */
-.site-header-inner { grid-template-columns: minmax(190px, 250px) minmax(0, 1fr) auto; gap: clamp(12px, 1.8vw, 26px); min-height: 88px; }
+.site-header-inner { grid-template-columns: minmax(190px, 272px) minmax(0, 1fr) auto; gap: clamp(12px, 1.8vw, 26px); min-height: 88px; }
 .site-brand { width: 100%; }
-.site-brand-logo { width: 100%; max-width: 246px; height: 82px; object-fit: contain; object-position: left center; }
+.site-brand-logo { width: 100%; max-width: 268px; height: 82px; object-fit: contain; object-position: left center; }
 .desktop-navigation { gap: clamp(12px, 1.6vw, 24px); }
 .footer-brand-lockup { display: inline-flex; align-items: center; gap: 12px; }
 .footer-brand-icon { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; overflow: hidden; border-radius: 14px; background: #fffdf3; }
@@ -2497,7 +2497,7 @@ img, svg, video, canvas { max-width: 100%; }
 .about-hero-actions .btn,.about-cta-actions .btn { gap: 8px; min-height: 48px; }
 .about-text-link { display: inline-flex; align-items: center; gap: 7px; color: #fff; font-size: 13px; font-weight: 700; }
 .about-brand-panel { display: grid; justify-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.16); border-radius: 24px; background: rgba(255,255,255,.07); padding: clamp(18px,2.6vw,28px); backdrop-filter: blur(8px); }
-.about-brand-panel img { display: block; width: 100%; max-width: 410px; height: auto; }
+.about-brand-panel img { display: block; width: 100%; max-width: 450px; height: auto; }
 .about-brand-panel>span { color: rgba(255,255,255,.78); font-size: 11px; letter-spacing: .04em; }
 .about-section { padding-block: clamp(48px,6vw,76px); }
 .about-section-heading { max-width: 720px; }
@@ -2535,8 +2535,8 @@ img, svg, video, canvas { max-width: 100%; }
 
 @media (min-width: 1500px) { .section-inner,.site-header-inner { max-width: 1280px; } }
 @media (max-width: 1120px) {
-  .site-header-inner { grid-template-columns: minmax(170px,210px) minmax(0,1fr) auto; gap: 12px; }
-  .site-brand-logo { max-width: 210px; }
+  .site-header-inner { grid-template-columns: minmax(170px,236px) minmax(0,1fr) auto; gap: 12px; }
+  .site-brand-logo { max-width: 236px; }
   .desktop-navigation { gap: 13px; font-size: 12px; }
   .header-actions { gap: 10px; }
   .header-actions .btn { padding-inline: 13px; font-size: 12px; }
@@ -2545,8 +2545,8 @@ img, svg, video, canvas { max-width: 100%; }
 }
 @media (max-width: 900px) {
   .site-header-inner { display: flex; justify-content: space-between; min-height: 76px; }
-  .site-brand { max-width: 220px; }
-  .site-brand-logo { max-width: 220px; height: 72px; }
+  .site-brand { max-width: 250px; }
+  .site-brand-logo { max-width: 250px; height: 72px; }
   .desktop-navigation { display: none; }
   .mobile-menu-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--color-mist-200); border-radius: 13px; background: #fff; color: var(--forest-900); }
   .mobile-navigation { position: absolute; top: calc(100% + 1px); right: 1rem; left: 1rem; z-index: 62; display: grid; gap: 4px; border: 1px solid var(--color-mist-200); border-radius: 17px; background: #fff; padding: 10px; box-shadow: 0 18px 42px rgba(6,42,29,.16); }
@@ -2560,8 +2560,8 @@ img, svg, video, canvas { max-width: 100%; }
 @media (max-width: 700px) {
   .section-inner { width: calc(100% - 2rem); }
   .site-header-inner { width: calc(100% - 1.5rem); min-height: 70px; }
-  .site-brand { max-width: 190px; }
-  .site-brand-logo { max-width: 190px; height: 64px; }
+  .site-brand { max-width: 215px; }
+  .site-brand-logo { max-width: 215px; height: 64px; }
   .header-actions { gap: 8px; }
   .header-actions .suggest-button,.header-actions .admin-link { display: none; }
   .browse-hero-inner { padding-block: 38px 58px; }
@@ -2593,7 +2593,7 @@ img, svg, video, canvas { max-width: 100%; }
   .browse-page-link { min-width: 36px; min-height: 38px; padding-inline: 9px; }
   .about-hero-inner { grid-template-columns: minmax(0,1fr); gap: 25px; padding-block: 42px; }
   .about-brand-panel { max-width: 420px; margin-inline: auto; padding: 14px 18px; }
-  .about-brand-panel img { max-width: 330px; }
+  .about-brand-panel img { max-width: 360px; }
   .about-section { padding-block: 42px; }
   .about-principles,.about-process-grid,.about-team-grid { grid-template-columns: minmax(0,1fr); gap: 12px; margin-top: 21px; }
   .about-principle-card { display: grid; grid-template-columns: 44px minmax(0,1fr); column-gap: 13px; padding: 16px; }

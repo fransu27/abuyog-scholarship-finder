@@ -14,7 +14,7 @@ const navigation = [
     { label: 'About', href: '/about' },
 ];
 
-export default function PublicLayout({ children, title = 'Abuyog Scholar Finder' }: PublicLayoutProps) {
+export default function PublicLayout({ children, title = 'Abuyog Scholarship Finder' }: PublicLayoutProps) {
     const page = usePage<any>();
     const flash = page.props.flash || {};
     const currentPath = String(page.url || '/').split('?')[0];
@@ -39,13 +39,13 @@ export default function PublicLayout({ children, title = 'Abuyog Scholar Finder'
             <Head title={title}>
                 <meta name="theme-color" content="#0a3a29" />
                 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-                <link rel="icon" type="image/webp" href="/images/abuyog-scholar-finder-icon.webp" />
+                <link rel="icon" type="image/webp" href="/images/abuyog-scholarship-finder-icon.webp" />
             </Head>
             <div className="public-site">
                 <header className="site-header">
                     <div className="site-header-inner">
-                        <Link href="/" className="site-brand" aria-label="Abuyog Scholar Finder home" onClick={() => setMenuOpen(false)}>
-                            <img className="site-brand-logo" src="/images/abuyog-scholar-finder-logo-header.webp" alt="Abuyog Scholar Finder" width="1400" height="377" />
+                        <Link href="/" className="site-brand" aria-label="Abuyog Scholarship Finder home" onClick={() => setMenuOpen(false)}>
+                            <img className="site-brand-logo" src="/images/abuyog-scholarship-finder-logo-header.webp" alt="Abuyog Scholarship Finder" width="1722" height="412" />
                         </Link>
 
                         <nav className="desktop-navigation" aria-label="Main navigation">
@@ -95,7 +95,7 @@ export default function PublicLayout({ children, title = 'Abuyog Scholar Finder'
                     <div className="section-inner">
                         <div className="footer-main">
                             <div className="footer-about">
-                                <div className="footer-brand-lockup"><span className="footer-brand-icon"><img src="/images/abuyog-scholar-finder-icon.webp" alt="" /></span><strong>Abuyog Scholar Finder™</strong></div>
+                                <div className="footer-brand-lockup"><span className="footer-brand-icon"><img src="/images/abuyog-scholarship-finder-icon.webp" alt="" /></span><strong>Abuyog Scholarship Finder™</strong></div>
                                 <p>A free, student-built guide to scholarships, TES announcements, and other financial assistance for Abuyog students.</p>
                             </div>
                             <nav className="footer-links" aria-label="Footer navigation">
@@ -106,7 +106,7 @@ export default function PublicLayout({ children, title = 'Abuyog Scholar Finder'
                             </nav>
                         </div>
                         <p className="footer-disclaimer">This site only shares information. We are not affiliated with these programs and we do not process applications. Always confirm details on the official page.</p>
-                        <div className="footer-legal"><span>© 2026 Abuyog Scholar Finder™. All rights reserved.</span><span>Student-led information directory · Abuyog, Leyte</span></div>
+                        <div className="footer-legal"><span>© 2026 Abuyog Scholarship Finder™. All rights reserved.</span><span>Student-led information directory · Abuyog, Leyte</span></div>
                     </div>
                 </footer>
             </div>

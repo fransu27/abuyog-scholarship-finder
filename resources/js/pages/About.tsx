@@ -15,23 +15,23 @@ export default function About({ surveyUrl }: any) {
     ];
 
     return (
-        <PublicLayout title="About Abuyog Scholar Finder">
+        <PublicLayout title="About Abuyog Scholarship Finder">
             <div className="about-page">
                 <section className="about-hero">
                     <div className="section-inner about-hero-inner">
                         <div className="about-hero-copy">
                             <span className="about-eyebrow"><MapPin size={15} /> Made with students in mind</span>
                             <h1>Good opportunities should be <span>easier to find.</span></h1>
-                            <p>Abuyog Scholar Finder brings scholarship information, TES updates, and other student financial assistance into one clear, accessible directory.</p>
+                            <p>Abuyog Scholarship Finder brings scholarship information, TES updates, and other student financial assistance into one clear, accessible directory.</p>
                             <div className="about-hero-actions"><Link href="/browse" className="btn btn-lime">Explore opportunities <ArrowRight size={17} /></Link>{surveyUrl && <a href={surveyUrl} target="_blank" rel="noopener noreferrer" className="about-text-link">Share feedback <ExternalLink size={15} /></a>}</div>
                         </div>
-                        <div className="about-brand-panel"><img src="/images/AbuyogAbout2.png" alt="Abuyog Scholar Finder — Find support for your next chapter" /><span>Find support for your next chapter.</span></div>
+                        <div className="about-brand-panel"><img src="/images/abuyog-scholarship-finder-about.webp" alt="Abuyog Scholarship Finder — Find support for your next chapter" /><span>Find support for your next chapter.</span></div>
                     </div>
                 </section>
 
                 <section className="section-inner about-section about-mission">
                     <div className="about-section-heading"><span>Our purpose</span><h2>Information that helps open doors.</h2></div>
-                    <p className="about-mission-copy">Abuyog Scholar Finder is a free, link-based guide to scholarships, TES grantee announcements, and other financial assistance relevant to students in Abuyog, Leyte. It brings useful information together, explains it in plain language, and directs students to the official provider source so they can make informed next steps.</p>
+                    <p className="about-mission-copy">Abuyog Scholarship Finder is a free, link-based guide to scholarships, TES grantee announcements, and other financial assistance relevant to students in Abuyog, Leyte. It brings useful information together, explains it in plain language, and directs students to the official provider source so they can make informed next steps.</p>
                     <div className="about-principles">{principles.map((item) => <article className="about-principle-card" key={item.title}><span className="about-principle-icon">{item.icon}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div>
                 </section>
 

@@ -133,7 +133,7 @@ export default function Home({ closing = [], latest = [], tes = [], counts = {} 
                             </article>
                         ))}
                     </div>
-                    <p className="home-disclaimer">Abuyog Scholar Finder only shares information. We do not process applications, collect fees, or guarantee approval.</p>
+                    <p className="home-disclaimer">Abuyog Scholarship Finder only shares information. We do not process applications, collect fees, or guarantee approval.</p>
                 </div>
             </section>
         </PublicLayout>

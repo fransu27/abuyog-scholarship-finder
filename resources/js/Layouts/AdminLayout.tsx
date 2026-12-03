@@ -32,8 +32,8 @@ export default function AdminLayout({ children, title }: { children: ReactNode; 
         <div className="admin-shell">
             <aside className={`admin-sidebar ${menuOpen ? 'is-open' : ''}`} aria-label="Administration sidebar">
                 <Link href="/admin" className="admin-brand" onClick={() => setMenuOpen(false)}>
-                    <img src="/images/abuyog-scholar-finder-icon.webp" alt="" />
-                    <span><strong>Abuyog Scholar Finder</strong><small>Administration</small></span>
+                    <img src="/images/abuyog-scholarship-finder-icon.webp" alt="" />
+                    <span><strong>Abuyog Scholarship Finder</strong><small>Administration</small></span>
                 </Link>
                 <nav className="admin-navigation" aria-label="Admin navigation">
                     {adminLinks.map(([label, href]) => (
